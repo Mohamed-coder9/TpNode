@@ -4,8 +4,8 @@ const methodOverride = require('method-override');
 const connectDB = require('./config/db');
 
 const livreRoutes   = require('./routes/livreRoutes');
-const abonneRoutes  = require('./routes/abonneRoutes');
-const empruntRoutes = require('./routes/empruntRoutes');
+// const abonneRoutes  = require('./routes/abonneRoutes');
+// const empruntRoutes = require('./routes/empruntRoutes');
 
 const app = express();
 
@@ -20,8 +20,8 @@ app.use(methodOverride('_method'));
 
 // Routes
 app.use('/livres',   livreRoutes);
-app.use('/abonnes',  abonneRoutes);
-app.use('/emprunts', empruntRoutes);
+// app.use('/abonnes',  abonneRoutes);
+// app.use('/emprunts', empruntRoutes);
 
 // Page d'accueil
 app.get('/', (req, res) => {
