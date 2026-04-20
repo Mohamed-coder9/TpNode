@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des abonnés</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>Abonnés</h1>
+    <p><a href="/">Accueil</a> | <a href="/abonnes/nouveau">Ajouter un abonné</a></p>
+
+    <% if (abonnes.length === 0) { %>
+        <p>Aucun abonné pour le moment.</p>
+    <% } else { %>
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Date d'inscription</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% abonnes.forEach(abonne => { %>
+                    <tr>
+                        <td><%= abonne.nom %></td>
+                        <td><%= abonne.prenom %></td>
+                        <td><%= abonne.email %></td>
+                        <td><%= abonne.telephone %></td>
+                        <td><%= abonne.dateInscription.toLocaleDateString('fr-FR') %></td>
+                        <td>
+                            <a href="/abonnes/<%= abonne._id %>">Voir</a>
+                            | <a href="/abonnes/<%= abonne._id %>/editer">Éditer</a>
+                            | <form action="/abonnes/<%= abonne._id %>?_method=DELETE" method="POST" style="display:inline;">
+                                <button type="submit" onclick="return confirm('Supprimer cet abonné ?');">Supprimer</button>
+                              </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } %>
+</body>
+</html>

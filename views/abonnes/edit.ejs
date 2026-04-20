@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier un abonné</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>Modifier l'abonné</h1>
+    <p><a href="/abonnes/<%= abonne._id %>">Retour au détail</a> | <a href="/abonnes">Retour à la liste</a></p>
+
+    <form action="/abonnes/<%= abonne._id %>?_method=PUT" method="POST">
+        <div>
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom" value="<%= abonne.nom %>" required>
+        </div>
+        <div>
+            <label for="prenom">Prénom :</label>
+            <input type="text" id="prenom" name="prenom" value="<%= abonne.prenom %>" required>
+        </div>
+        <div>
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" value="<%= abonne.email %>" required>
+        </div>
+        <div>
+            <label for="telephone">Téléphone :</label>
+            <input type="text" id="telephone" name="telephone" value="<%= abonne.telephone %>" required>
+        </div>
+        <div>
+            <label for="dateInscription">Date d'inscription :</label>
+            <input type="date" id="dateInscription" name="dateInscription" value="<%= abonne.dateInscription.toISOString().split('T')[0] %>">
+        </div>
+        <button type="submit">Mettre à jour</button>
+    </form>
+</body>
+</html>

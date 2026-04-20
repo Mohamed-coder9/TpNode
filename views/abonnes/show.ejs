@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détail de l'abonné</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>Détail de l'abonné</h1>
+    <p><a href="/abonnes">Retour à la liste des abonnés</a> | <a href="/abonnes/<%= abonne._id %>/editer">Éditer</a></p>
+
+    <ul>
+        <li><strong>Nom :</strong> <%= abonne.nom %></li>
+        <li><strong>Prénom :</strong> <%= abonne.prenom %></li>
+        <li><strong>Email :</strong> <%= abonne.email %></li>
+        <li><strong>Téléphone :</strong> <%= abonne.telephone %></li>
+        <li><strong>Date d'inscription :</strong> <%= abonne.dateInscription.toLocaleDateString('fr-FR') %></li>
+    </ul>
+
+    <form action="/abonnes/<%= abonne._id %>?_method=DELETE" method="POST" style="display:inline;">
+        <button type="submit" onclick="return confirm('Supprimer cet abonné ?');">Supprimer</button>
+    </form>
+</body>
+</html>
